@@ -31,10 +31,12 @@
     window.__errors.push('rejection: ' + String(event.reason && event.reason.message ? event.reason.message : event.reason));
   });
 
-  const store = { cfToken: 'mock-token' };
+  const store = { cfToken: 'mock-token', cfEnabledSites: ['127.0.0.1'] };
   window.__gmStore = store;
+  window.__menuCommands = [];
   window.GM_getValue = (key, fallback) => (key in store ? store[key] : fallback);
   window.GM_setValue = (key, value) => { store[key] = value; };
+  window.GM_registerMenuCommand = (label, handler) => { window.__menuCommands.push({ label, handler }); };
   window.GM_xmlhttpRequest = (options) => {
     fetch(options.url, {
       method: options.method || 'GET',

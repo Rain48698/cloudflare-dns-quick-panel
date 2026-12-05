@@ -7,7 +7,7 @@
 Cloudflare DNS 快捷面板：用单个 Cloudflare API 令牌管理 DNS 记录，两套实现共用同一套 API 语义。
 
 - `extension/`：Manifest V3 扩展（Edge / Chrome 桌面）。无构建步骤，原生 ES module。
-- `userscript/cloudflare-dns-quick.user.js`：单文件油猴脚本，在任意网站注入 Shadow DOM 面板；在 `dash.cloudflare.com` 域名页自动选中当前 zone。
+- `userscript/cloudflare-dns-quick.user.js`：单文件油猴脚本，注入到所有网站但默认隐藏；通过油猴菜单或 `Alt+Shift+D` 按站点启用，启用后该域名所有页面默认显示。`dash.cloudflare.com` 默认启用。
 - `tools/preview/`：Cloudflare API mock + CDP 冒烟测试；`tools/make-icons.mjs` 生成图标。
 - `docs/`：README 截图。`dist/`：打包 zip（gitignored，作为 release / store 资产）。
 - `README.md`：安装、令牌权限、手机端、常见错误。
@@ -71,7 +71,7 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - **隐私政策**：`PRIVACY.md`，商店里用 GitHub blob URL。
 - **提交步骤**：`store/SUBMISSION.md`。
 - **Edge 状态（2026-12-05）**：1.2.1（中英双语，`_locales/zh_CN` + `en`）**正在审阅**，预计 7 个工作日；1.2.0 审核已取消。Product ID `651873e2-e81a-4255-a5af-ce718c48c96f`，CRX ID `bahehoemmmipacfnbggacnpfidgieflm`，Store ID `0RDCKGF2XVHZ`。详情见 `store/SUBMISSION.md`。
-- **ScriptCat 状态**：userscript 已发布到 <https://scriptcat.org/zh-CN/script-show-page/9437>（v1.2.2 全站版，`@match *://*/*`，MIT，标签 cloudflare/dns/dns-manager）。
+- **ScriptCat 状态**：userscript 已发布到 <https://scriptcat.org/zh-CN/script-show-page/9437>（v1.2.3 按站点启用，`@match *://*/*`，`GM_registerMenuCommand`，MIT）。
 - **Chrome 状态**：未提交。Chrome Web Store 需要一次性 US$5 开发者注册，用户决定暂不上架。
 - **后续更新**：Partner Center → Edge → 选中扩展 → 更新 → 上传新的 `-store.zip` → 填认证说明 → Publish。
 - **账号 / 费用**：Edge 用 Microsoft Partner Center（免费），本次已通过用户已登录的 Edge 完成注册；Chrome 未做。
@@ -86,6 +86,7 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - Node 在 Windows 下把 `/tmp/...` 解析成 `D:\tmp\...`，而 Git Bash 的 `/tmp` 是另一个目录。测试输出用项目内相对路径，或 `cygpath -m` 转路径。
 - Chrome/Edge popup 最大高度约 600px。新增表单打开 + 记录多时注意 `table-wrap` 的 `max-height`。
 - 预览页里的 `mock-token` 是假令牌；不要替换成真实令牌提交。
+- 预览测试的 `userscript-preview.html` 在 GM store 里预置 `cfEnabledSites: ['127.0.0.1']`，否则按站点开关会默认隐藏 UI，smoke test 会找不到 pill；脚本还需要 stub `GM_registerMenuCommand` 来测试启用/关闭。
 - 最终发布前跑 `extension-check.mjs`，它会真实加载 `extension/` 并检查 manifest 错误/警告和 popup 初始化。
 - 发布流程：改版本号（manifest + userscript `@version`）→ `node --check` → 跑桌面 + 手机测试 → 重建 GitHub 安装包 + store 包 → `git commit` → `gh release create` → 上传两个 zip。商店包另走 `store/SUBMISSION.md`。
 

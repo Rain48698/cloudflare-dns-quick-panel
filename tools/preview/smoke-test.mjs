@@ -181,6 +181,17 @@ const repoSelector = mode === 'popup' ? '#githubBtn' : '.repo-link';
 const repoHref = await evaluate(`${root}.querySelector('${repoSelector}')?.href || ''`);
 check('GitHub 入口存在', repoHref === 'https://github.com/Rain48698/cloudflare-dns-quick-panel', repoHref);
 
+if (mode === 'userscript') {
+  const menu = await evaluate('window.__menuCommands');
+  check('站点开关菜单已注册', Array.isArray(menu) && menu.length === 1 && String(menu[0].label).includes('Cloudflare DNS'), JSON.stringify(menu));
+  await evaluate('window.__menuCommands[0].handler()');
+  await sleep(300);
+  check('关闭站点后悬浮窗隐藏', (await evaluate(`document.getElementById('cf-dns-quick-host').style.display`)) === 'none');
+  await evaluate('window.__menuCommands[0].handler()');
+  await sleep(800);
+  check('启用站点后悬浮窗恢复', (await evaluate(`document.getElementById('cf-dns-quick-host').style.display`)) !== 'none');
+}
+
 await send('Page.captureScreenshot', { format: 'png' }).then(({ data }) => {
   writeFileSync(`${shotPrefix}-initial.png`, Buffer.from(data, 'base64'));
 });

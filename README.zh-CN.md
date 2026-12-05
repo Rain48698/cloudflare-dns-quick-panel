@@ -9,7 +9,7 @@
 [![Stars](https://img.shields.io/github/stars/Rain48698/cloudflare-dns-quick-panel?style=social)](https://github.com/Rain48698/cloudflare-dns-quick-panel)
 
 ![Platform](https://img.shields.io/badge/platform-Edge%20%7C%20Chrome%20%7C%20Tampermonkey-f6821f)
-[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.2-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
+[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.3-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
 
 Cloudflare 后台改一条记录，要点开域名、进 DNS、找行、编辑、保存；这个工具把这些步骤压成一个面板：搜、加、改 TTL/代理、删，点开就能做。
 
@@ -44,10 +44,12 @@ Cloudflare 后台改一条记录，要点开域名、进 DNS、找行、编辑�
 
 1. 安装 [Tampermonkey](https://www.tampermonkey.net/) 或 Violentmonkey
 2. 新建脚本，把 [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js) 全文粘进去并保存；也可以直接从 [脚本猫](https://scriptcat.org/zh-CN/script-show-page/9437) 安装
-3. 打开任意页面，右下角出现橙色 **DNS** 按钮；在 Cloudflare 域名页面（`dash.cloudflare.com/<账号ID>/<域名>`）会自动选中该域名
+3. 在 `dash.cloudflare.com` 会自动显示橙色 **DNS** 按钮；在其他网站第一次需要从油猴菜单选 **Cloudflare DNS：启用/关闭此网站悬浮窗**，或按 `Alt+Shift+D` 启用。启用后该网站的所有页面默认显示
 4. 第一次打开时填 API 令牌，可选填 Zone ID
 
 如果当前 URL 是某个域名的页面（`dash.cloudflare.com/<账号ID>/<域名>`），油猴版会自动选中那个域名；在其他网站打开时，使用上次保存的域名。
+
+脚本会注入到所有网站，但默认隐藏，只有你为当前网站启用后才显示；打开面板前不会发起任何 API 请求。手机上通过油猴管理器菜单启用（没有键盘快捷键）。
 
 ## 令牌权限
 

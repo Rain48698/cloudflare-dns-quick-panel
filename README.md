@@ -9,7 +9,7 @@ English | [简体中文](README.zh-CN.md)
 [![Stars](https://img.shields.io/github/stars/Rain48698/cloudflare-dns-quick-panel?style=social)](https://github.com/Rain48698/cloudflare-dns-quick-panel)
 
 ![Platform](https://img.shields.io/badge/platform-Edge%20%7C%20Chrome%20%7C%20Tampermonkey-f6821f)
-[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.2-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
+[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.3-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
 
 Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit it, and save — every time. This tool keeps the record list one click away: search, add, edit TTL/proxy, delete, all in one panel.
 
@@ -44,10 +44,12 @@ Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or Violentmonkey.
 2. Create a new script and paste the full contents of [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js), or install directly from [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9437).
-3. Open any page — the orange **DNS** button appears in the bottom-right corner. On a Cloudflare zone page (`dash.cloudflare.com/<account>/<zone>`), the zone is selected automatically.
+3. On `dash.cloudflare.com` the orange **DNS** button appears automatically. On any other site, enable it once from the userscript menu (**Cloudflare DNS：启用/关闭此网站悬浮窗**) or press `Alt+Shift+D`. After that, it appears on every page of that site.
 4. Enter your API token on first open. Optionally paste a Zone ID.
 
 The userscript auto-selects the zone when the current URL is a zone page (`dash.cloudflare.com/<account>/<zone>`). On other sites it opens the panel with your saved/default zone.
+
+The script is injected on every site but stays hidden until you enable that site. No API calls are made until you open the panel. On mobile, use the userscript manager menu to enable a site (there is no keyboard shortcut).
 
 ## API token
 

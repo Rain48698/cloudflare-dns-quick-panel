@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Cloudflare DNS 快捷面板
 // @namespace    local.cloudflare.dns.quick
-// @version      1.2.2
+// @version      1.2.3
 // @license      MIT
 // @homepageURL  https://github.com/Rain48698/cloudflare-dns-quick-panel
 // @supportURL   https://github.com/Rain48698/cloudflare-dns-quick-panel/issues
@@ -9,11 +9,12 @@
 // @tag          cloudflare
 // @tag          dns
 // @tag          dns-manager
-// @description  在任意网站右下角快速查看、新增、修改、删除 Cloudflare DNS 记录（只需一个 API 令牌）
+// @description  在任意网站手动启用 Cloudflare DNS 面板；启用后该网站默认显示（菜单或 Alt+Shift+D）
 // @match        *://*/*
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_xmlhttpRequest
+// @grant        GM_registerMenuCommand
 // @connect      api.cloudflare.com
 // @noframes
 // @run-at       document-idle
@@ -563,6 +564,39 @@ tr.editing, tr.editing:hover { background: #fff3e6; }
 </section>
 `;
   document.documentElement.append(host);
+
+  /* ---------------- 站点开关 ---------------- */
+
+  const ENABLED_SITES_KEY = 'cfEnabledSites';
+  const DEFAULT_ENABLED_SITES = ['dash.cloudflare.com'];
+
+  function getEnabledSites() {
+    const stored = GM_getValue(ENABLED_SITES_KEY, null);
+    return Array.isArray(stored) ? stored : DEFAULT_ENABLED_SITES.slice();
+  }
+
+  function isSiteEnabled() {
+    return getEnabledSites().includes(location.hostname);
+  }
+
+  function setSiteEnabled(enabled) {
+    const sites = getEnabledSites().filter((site) => site !== location.hostname);
+    if (enabled) sites.push(location.hostname);
+    GM_setValue(ENABLED_SITES_KEY, sites);
+  }
+
+  function showHost() {
+    host.style.display = '';
+  }
+
+  function hideHost() {
+    closePanel();
+    host.style.display = 'none';
+  }
+
+  if (!isSiteEnabled()) {
+    host.style.display = 'none';
+  }
 
   const $ = (id) => shadow.getElementById(id);
 
@@ -1325,7 +1359,26 @@ tr.editing, tr.editing:hover { background: #fff3e6; }
     document.addEventListener('keydown', (event) => {
       if (event.altKey && event.shiftKey && (event.key === 'd' || event.key === 'D')) {
         event.preventDefault();
-        togglePanel();
+        if (!isSiteEnabled()) {
+          setSiteEnabled(true);
+          showHost();
+          openPanel();
+        } else {
+          togglePanel();
+        }
+      }
+    });
+  }
+
+  if (typeof GM_registerMenuCommand === 'function') {
+    GM_registerMenuCommand('Cloudflare DNS：启用/关闭此网站悬浮窗', () => {
+      const next = !isSiteEnabled();
+      setSiteEnabled(next);
+      if (next) {
+        showHost();
+        openPanel();
+      } else {
+        hideHost();
       }
     });
   }
