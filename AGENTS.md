@@ -70,8 +70,12 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - **商店资产**：`store/icon-300.png`、`store/screenshots/01-main-panel.png`、`02-options.png`（1280×800）、`store/listing-zh.md`、`store/listing-en.md`、`store/review-notes.md`。
 - **隐私政策**：`PRIVACY.md`，商店里用 GitHub blob URL。
 - **提交步骤**：`store/SUBMISSION.md`。
-- **账号 / 费用**：Chrome Web Store 需要 Google 账号 + 一次性 US$5 开发者注册；Edge 用 Microsoft Partner Center（免费）。本机没有商店凭据，不能代注册、代付费或完成最终提交。
+- **Edge 状态（2026-12-05）**：已提交，状态 **正在审阅**；账户验证 **Authorized**。Product ID `651873e2-e81a-4255-a5af-ce718c48c96f`，CRX ID `bahehoemmmipacfnbggacnpfidgieflm`，Store ID `0RDCKGF2XVHZ`。详情见 `store/SUBMISSION.md`。
+- **Chrome 状态**：未提交。Chrome Web Store 需要一次性 US$5 开发者注册，用户决定暂不上架。
+- **后续更新**：Partner Center → Edge → 选中扩展 → 更新 → 上传新的 `-store.zip` → 填认证说明 → Publish。
+- **账号 / 费用**：Edge 用 Microsoft Partner Center（免费），本次已通过用户已登录的 Edge 完成注册；Chrome 未做。
 - **审核**：商店提交时把 `store/review-notes.md` 的 test instructions、权限说明、数据使用表粘进去；扩展需要用户自己的 Cloudflare 令牌才能操作真实 DNS。
+- **商店文件上传 gotcha**：Browser Use 的 Edge 后端不支持原生 file chooser。可在页面内 `fetch` 本地 `127.0.0.1` 只读 CORS 服务里的文件，构造 `File` + `DataTransfer` 赋给 `input[type=file]`，再 `dispatchEvent(new Event('change', {bubbles:true}))`。各区块的 file input 没有 id、顺序可能变化；用祖先 `<screenshots>` 标签或祖先文本定位，别把截图传到徽标控件。
 
 ## 测试与 gotchas
 

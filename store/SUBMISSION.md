@@ -2,13 +2,23 @@
 
 这里放商店上架需要的文案、截图和提交步骤。扩展本体在 `extension/`。
 
+## Edge 提交状态（2026-12-05）
+
+- 状态：**正在审阅**（预计 7 个工作日）
+- 账户验证：**Authorized**
+- Product ID：`651873e2-e81a-4255-a5af-ce718c48c96f`
+- CRX ID：`bahehoemmmipacfnbggacnpfidgieflm`
+- Store ID：`0RDCKGF2XVHZ`
+- Store URL：审核通过后生成
+- 审核说明：已提交 826 字符的测试步骤，说明需要免费 Cloudflare 账户 + Zone.DNS Edit 令牌
+
 ## 已准备
 
 | 文件 | 用途 |
 | --- | --- |
 | `dist/cloudflare-dns-quick-panel-1.2.0-store.zip` | 商店上传包，`manifest.json` 在 ZIP 根目录 |
 | `store/screenshots/01-main-panel.png` | 1280×800 截图（主面板） |
-| `store/screenshots/02-mobile.png` | 1280×800 截图（手机油猴） |
+| `store/screenshots/02-options.png` | 1280×800 截图（设置页） |
 | `store/icon-300.png` | 300×300 商店图标（Edge Partner Center 常用） |
 | `store/listing-zh.md` | 中文商店文案 |
 | `store/listing-en.md` | 英文商店文案 |
