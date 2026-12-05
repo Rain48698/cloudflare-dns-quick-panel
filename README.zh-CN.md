@@ -9,7 +9,7 @@
 [![Stars](https://img.shields.io/github/stars/Rain48698/cloudflare-dns-quick-panel?style=social)](https://github.com/Rain48698/cloudflare-dns-quick-panel)
 
 ![Platform](https://img.shields.io/badge/platform-Edge%20%7C%20Chrome%20%7C%20Tampermonkey-f6821f)
-[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.3-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
+[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.4-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
 
 Cloudflare 后台改一条记录，要点开域名、进 DNS、找行、编辑、保存；这个工具把这些步骤压成一个面板：搜、加、改 TTL/代理、删，点开就能做。
 
@@ -53,18 +53,19 @@ Cloudflare 后台改一条记录，要点开域名、进 DNS、找行、编辑�
 
 ## 令牌权限
 
-在 Cloudflare → 右上角头像 → **My Profile** → **API Tokens** → **Create Token** → **Create Custom Token** 创建。
+在 [Cloudflare → API Tokens](https://dash.cloudflare.com/profile/api-tokens) → **Create Token** → **Create Custom Token** 创建。
 
 ```
 Permissions:
-  Zone → DNS → Edit        （必须）
-  Zone → Zone → Read       （可选，用于自动列出/切换域名）
+  Zone → DNS → Edit        （必须；Zone 级的「DNS」编辑，不是「DNS 设置」）
+  Zone → Zone → Read       （可选，用于列出/切换域名）
 Zone Resources:
   Include → All zones      （或只选你要管理的域名）
 ```
 
-- 有 `Zone → Zone → Read`：面板里可以直接下拉切换所有授权域名
-- 只有 `Zone → DNS → Edit`：域名列表读不出来，在设置页手动填 **Zone ID**（Cloudflare 域名概览页右下角「API」区域，32 位十六进制），记录依然能增删改
+- `Zone → DNS → Edit` 是 Zone 权限里的 **DNS** 行，不是账户级的 **DNS 设置**；脚本不会调用 DNS Settings。
+- 有 `Zone → Zone → Read`：面板可以直接下拉切换授权域名。
+- 只有 `Zone → DNS → Edit`：域名列表读不出来；手动填 **Zone ID**（域名概览页右下角「API」区域，32 位十六进制）后，增删改记录仍正常。
 
 令牌只显示一次，粘贴时前后不要带空格。
 

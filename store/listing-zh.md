@@ -34,9 +34,12 @@ Cloudflare DNS 快捷面板
 4. 选择默认域名，点工具栏图标即可使用
 
 ■ 令牌权限
-必须：Zone → DNS → Edit
-可选：Zone → Zone → Read
+必须：Zone → DNS → Edit（区域 → DNS → 编辑，不是「DNS 设置」）
+可选：Zone → Zone → Read（区域 → 读取）
 只有 DNS 权限时，也可以在设置页手动填写 Zone ID（32 位十六进制），同样能增删改记录。
+
+■ 创建令牌
+https://dash.cloudflare.com/profile/api-tokens
 
 ■ 隐私
 • 令牌只保存在浏览器本地存储（chrome.storage.local）

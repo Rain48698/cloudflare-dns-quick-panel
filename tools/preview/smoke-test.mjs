@@ -119,6 +119,7 @@ if (mode === 'options') {
   check('默认 TTL 回填', (await evaluate(`document.getElementById('defaultTtl').value`)) === '1');
   check('默认代理回填', (await evaluate(`document.getElementById('defaultProxied').checked`)) === true);
   check('设置页 GitHub 链接', (await evaluate(`document.querySelector('.sub-link')?.href || ''`)) === 'https://github.com/Rain48698/cloudflare-dns-quick-panel');
+  check('设置页创建令牌链接', (await evaluate(`document.querySelector('.hint-link')?.href || ''`)) === 'https://dash.cloudflare.com/profile/api-tokens');
 
   await evaluate(`document.getElementById('saveToken').click()`);
   await waitFor(`document.getElementById('tokenStatus').textContent`, (value) => value.includes('令牌有效'), '令牌验证');
@@ -177,9 +178,12 @@ check('NS 记录只读', (await evaluate(`(() => {
   return row ? row.querySelectorAll('button').length : -1;
 })()`)) === 1);
 
-const repoSelector = mode === 'popup' ? '#githubBtn' : '.repo-link';
+const repoSelector = mode === 'popup' ? '#githubBtn' : 'a[href="https://github.com/Rain48698/cloudflare-dns-quick-panel"]';
 const repoHref = await evaluate(`${root}.querySelector('${repoSelector}')?.href || ''`);
 check('GitHub 入口存在', repoHref === 'https://github.com/Rain48698/cloudflare-dns-quick-panel', repoHref);
+
+const tokenLink = await evaluate(`${root}.querySelector('a[href="https://dash.cloudflare.com/profile/api-tokens"]')?.href || ''`);
+check('创建令牌入口存在', tokenLink === 'https://dash.cloudflare.com/profile/api-tokens', tokenLink);
 
 if (mode === 'userscript') {
   const menu = await evaluate('window.__menuCommands');

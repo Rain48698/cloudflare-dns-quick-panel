@@ -52,9 +52,10 @@
   <section class="card">
     <h2>API 令牌</h2>
     <p class="hint">
-      在 Cloudflare 控制台 → 右上角头像 → <b>My Profile</b> → <b>API Tokens</b> → <b>Create Token</b> → <b>Create Custom Token</b>。
-      权限至少需要 <code>Zone → DNS → Edit</code>；如果想在面板里切换域名，再加上 <code>Zone → Zone → Read</code>。
+      权限：<code>Zone → DNS → Edit</code>（区域 → DNS → 编辑；必须，不是「DNS 设置」）；<code>Zone → Zone → Read</code>（区域 → 读取；可选，用于列出/切换域名）。
+      没有 Zone Read 时，域名列表读不出来；在面板设置里手动填 Zone ID 仍可增删改记录。
       Zone Resources 选 <b>All zones</b> 或指定域名。
+      <a class="hint-link" href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener noreferrer">创建 API 令牌 ↗</a>
     </p>
     <div class="row">
       <input id="tokenInput" class="grow" type="password" placeholder="粘贴 API 令牌" autocomplete="off" spellcheck="false">

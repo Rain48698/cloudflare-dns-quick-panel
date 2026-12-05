@@ -9,7 +9,7 @@ English | [简体中文](README.zh-CN.md)
 [![Stars](https://img.shields.io/github/stars/Rain48698/cloudflare-dns-quick-panel?style=social)](https://github.com/Rain48698/cloudflare-dns-quick-panel)
 
 ![Platform](https://img.shields.io/badge/platform-Edge%20%7C%20Chrome%20%7C%20Tampermonkey-f6821f)
-[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.3-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
+[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.4-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
 
 Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit it, and save — every time. This tool keeps the record list one click away: search, add, edit TTL/proxy, delete, all in one panel.
 
@@ -53,18 +53,19 @@ The script is injected on every site but stays hidden until you enable that site
 
 ## API token
 
-Create a **Custom Token** at Cloudflare → My Profile → API Tokens → Create Token.
+Create a **Custom Token** at [Cloudflare → API Tokens](https://dash.cloudflare.com/profile/api-tokens) → **Create Token** → **Create Custom Token**.
 
 ```
 Permissions:
-  Zone → DNS → Edit        (required)
+  Zone → DNS → Edit        (required; the zone-level DNS row, not Account DNS Settings)
   Zone → Zone → Read       (optional; lets the panel list/switch zones)
 Zone Resources:
   Include → All zones      (or only the zones you manage)
 ```
 
-- With `Zone → Zone → Read`: the panel can list and switch authorized zones.
-- With only `Zone → DNS → Edit`: the zone list cannot be loaded; paste the **Zone ID** manually in Options (32 hex characters, shown in the zone overview page under "API"). Records still work normally.
+- `Zone → DNS → Edit` is the **DNS** row under Zone permissions — not **DNS Settings** (Account DNS Settings). The script never uses DNS Settings.
+- With `Zone → Zone → Read`: the panel lists and switches authorized zones.
+- With only `Zone → DNS → Edit`: the zone list cannot be loaded; paste the **Zone ID** manually (32 hex, shown in the zone overview page under "API"). Adding, editing, and deleting records still work.
 
 The token is shown only once; paste it without leading/trailing spaces.
 

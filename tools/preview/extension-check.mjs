@@ -127,6 +127,7 @@ const tokenDisabled = await evaluate(`document.getElementById('zoneSelect').disa
 const zoneText = await evaluate(`document.getElementById('zoneSelect').textContent`);
 const addDisabled = await evaluate(`document.getElementById('addBtn').disabled`);
 const githubHref = await evaluate(`document.getElementById('githubBtn')?.href || ''`);
+const tokenHref = await evaluate(`document.getElementById('bannerTokenLink')?.href || ''`);
 const bodyWidth = await evaluate('document.body.scrollWidth');
 const pageErrors = await evaluate('window.__errs');
 
@@ -135,6 +136,7 @@ check('未配置令牌时禁用域名下拉', tokenDisabled === true);
 check('未配置令牌时下拉有提示', zoneText.includes('未配置令牌'), zoneText);
 check('未配置令牌时禁用新增', addDisabled === true);
 check('GitHub 入口存在', githubHref === 'https://github.com/Rain48698/cloudflare-dns-quick-panel', githubHref);
+check('创建令牌入口存在', tokenHref === 'https://dash.cloudflare.com/profile/api-tokens', tokenHref);
 check('popup 宽度正常', bodyWidth <= 800, String(bodyWidth));
 check('扩展环境无未捕获错误', Array.isArray(pageErrors) && pageErrors.length === 0, JSON.stringify(pageErrors));
 check('扩展环境无异常', consoleErrors.length === 0, JSON.stringify(consoleErrors));

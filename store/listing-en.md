@@ -35,9 +35,12 @@ HOW TO USE
 4. Pick a default zone, then click the toolbar icon
 
 TOKEN PERMISSIONS
-Required: Zone → DNS → Edit
+Required: Zone → DNS → Edit (the zone-level DNS row — not Account DNS Settings)
 Optional: Zone → Zone → Read
 With DNS-only permission, you can paste the Zone ID (32 hex characters) manually in the options page.
+
+CREATE A TOKEN
+https://dash.cloudflare.com/profile/api-tokens
 
 PRIVACY
 • The token is stored locally in chrome.storage.local

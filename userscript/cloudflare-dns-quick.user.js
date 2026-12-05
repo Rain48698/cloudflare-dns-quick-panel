@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Cloudflare DNS 快捷面板
 // @namespace    local.cloudflare.dns.quick
-// @version      1.2.3
+// @version      1.2.4
 // @license      MIT
 // @homepageURL  https://github.com/Rain48698/cloudflare-dns-quick-panel
 // @supportURL   https://github.com/Rain48698/cloudflare-dns-quick-panel/issues
@@ -467,7 +467,7 @@ tr.editing, tr.editing:hover { background: #fff3e6; }
   <div class="view hidden" id="settingsView">
     <div class="settings-card">
       <h3>连接 Cloudflare</h3>
-      <p>令牌需要 <code>Zone → DNS → Edit</code>；想在面板里下拉切换域名，再加 <code>Zone → Zone → Read</code>。只有 DNS 权限时，填下面的 Zone ID 也能用。</p>
+      <p>权限：<code>Zone → DNS → Edit</code>（区域 → DNS → 编辑；必须，不是「DNS 设置」）；<code>Zone → Zone → Read</code>（区域 → 读取；可选，用于列出/切换域名）。没有 Zone Read 时，令牌仍能增删改记录；在下面手动填 Zone ID 即可。<a class="repo-link" href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener noreferrer">创建 API 令牌 ↗</a></p>
 
       <label class="lbl" for="tokenInput">API 令牌</label>
       <div class="row">
