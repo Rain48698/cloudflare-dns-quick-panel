@@ -9,6 +9,7 @@ English | [简体中文](README.zh-CN.md)
 [![Stars](https://img.shields.io/github/stars/Rain48698/cloudflare-dns-quick-panel?style=social)](https://github.com/Rain48698/cloudflare-dns-quick-panel)
 
 ![Platform](https://img.shields.io/badge/platform-Edge%20%7C%20Chrome%20%7C%20Tampermonkey-f6821f)
+[![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.1-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
 
 Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit it, and save — every time. This tool keeps the record list one click away: search, add, edit TTL/proxy, delete, all in one panel.
 
@@ -42,7 +43,7 @@ Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit
 ### Userscript (desktop and mobile)
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or Violentmonkey.
-2. Create a new script and paste the full contents of [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js).
+2. Create a new script and paste the full contents of [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js), or install directly from [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9437).
 3. Open <https://dash.cloudflare.com/> — the orange **DNS** button appears in the bottom-right corner.
 4. Enter your API token on first open. Optionally paste a Zone ID.
 
