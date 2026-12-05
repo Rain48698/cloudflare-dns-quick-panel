@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "Cloudflare DNS Quick Panel"
+  },
+  "extensionDescription": {
+    "message": "Manage Cloudflare DNS records with a single API token."
+  }
+}

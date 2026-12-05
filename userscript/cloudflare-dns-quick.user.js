@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Cloudflare DNS 快捷面板
 // @namespace    local.cloudflare.dns.quick
-// @version      1.2.0
+// @version      1.2.1
 // @description  在 Cloudflare 控制台内快速查看、新增、修改、删除 DNS 记录（只需一个 API 令牌）
 // @match        https://dash.cloudflare.com/*
 // @grant        GM_getValue

@@ -70,7 +70,7 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - **商店资产**：`store/icon-300.png`、`store/screenshots/01-main-panel.png`、`02-options.png`（1280×800）、`store/listing-zh.md`、`store/listing-en.md`、`store/review-notes.md`。
 - **隐私政策**：`PRIVACY.md`，商店里用 GitHub blob URL。
 - **提交步骤**：`store/SUBMISSION.md`。
-- **Edge 状态（2026-12-05）**：已提交，状态 **正在审阅**；账户验证 **Authorized**。Product ID `651873e2-e81a-4255-a5af-ce718c48c96f`，CRX ID `bahehoemmmipacfnbggacnpfidgieflm`，Store ID `0RDCKGF2XVHZ`。详情见 `store/SUBMISSION.md`。
+- **Edge 状态（2026-12-05）**：1.2.0 的审核正在取消；1.2.1（中英双语，`_locales/zh_CN` + `en`）草稿已就绪，取消完成后发布。Product ID `651873e2-e81a-4255-a5af-ce718c48c96f`，CRX ID `bahehoemmmipacfnbggacnpfidgieflm`，Store ID `0RDCKGF2XVHZ`。详情见 `store/SUBMISSION.md`。
 - **Chrome 状态**：未提交。Chrome Web Store 需要一次性 US$5 开发者注册，用户决定暂不上架。
 - **后续更新**：Partner Center → Edge → 选中扩展 → 更新 → 上传新的 `-store.zip` → 填认证说明 → Publish。
 - **账号 / 费用**：Edge 用 Microsoft Partner Center（免费），本次已通过用户已登录的 Edge 完成注册；Chrome 未做。

@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "Cloudflare DNS 快捷面板"
+  },
+  "extensionDescription": {
+    "message": "用 API 令牌快速查看、新增、修改、删除 Cloudflare DNS 记录。"
+  }
+}

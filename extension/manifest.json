@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Cloudflare DNS 快捷面板",
-  "version": "1.2.0",
-  "description": "用 API 令牌快速查看、新增、修改、删除 Cloudflare DNS 记录。",
+  "name": "__MSG_extensionName__",
+  "version": "1.2.1",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "zh_CN",
   "homepage_url": "https://github.com/Rain48698/cloudflare-dns-quick-panel",
   "permissions": ["storage"],
   "host_permissions": ["https://api.cloudflare.com/*"],

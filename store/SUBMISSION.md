@@ -2,21 +2,23 @@
 
 这里放商店上架需要的文案、截图和提交步骤。扩展本体在 `extension/`。
 
-## Edge 提交状态（2026-12-05）
+## Edge 提交状态（2026-12-05，1.2.1 更新）
 
-- 状态：**正在审阅**（预计 7 个工作日）
+- 1.2.0 的审核正在取消（5–10 分钟），取消完成后发布 1.2.1
+- 1.2.1：中英双语包（`_locales/zh_CN` + `_locales/en`），语言为 中文(中国) + 英语
+- 商店列表：English 与 中文(中国) 均为「已完成」（描述、徽标、2 张截图）
 - 账户验证：**Authorized**
 - Product ID：`651873e2-e81a-4255-a5af-ce718c48c96f`
 - CRX ID：`bahehoemmmipacfnbggacnpfidgieflm`
 - Store ID：`0RDCKGF2XVHZ`
-- Store URL：审核通过后生成
-- 审核说明：已提交 826 字符的测试步骤，说明需要免费 Cloudflare 账户 + Zone.DNS Edit 令牌
+- Store URL：发布后生成
+- 审核说明：826 字符，说明需要免费 Cloudflare 账户 + Zone.DNS Edit 令牌
 
 ## 已准备
 
 | 文件 | 用途 |
 | --- | --- |
-| `dist/cloudflare-dns-quick-panel-1.2.0-store.zip` | 商店上传包，`manifest.json` 在 ZIP 根目录 |
+| `dist/cloudflare-dns-quick-panel-1.2.1-store.zip` | 商店上传包，`manifest.json` 在 ZIP 根目录 |
 | `store/screenshots/01-main-panel.png` | 1280×800 截图（主面板） |
 | `store/screenshots/02-options.png` | 1280×800 截图（设置页） |
 | `store/icon-300.png` | 300×300 商店图标（Edge Partner Center 常用） |
