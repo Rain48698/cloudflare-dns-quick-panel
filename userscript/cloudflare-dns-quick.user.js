@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Cloudflare DNS 快捷面板
 // @namespace    local.cloudflare.dns.quick
-// @version      1.2.1
+// @version      1.2.2
 // @license      MIT
 // @homepageURL  https://github.com/Rain48698/cloudflare-dns-quick-panel
 // @supportURL   https://github.com/Rain48698/cloudflare-dns-quick-panel/issues
@@ -9,8 +9,8 @@
 // @tag          cloudflare
 // @tag          dns
 // @tag          dns-manager
-// @description  在 Cloudflare 控制台内快速查看、新增、修改、删除 DNS 记录（只需一个 API 令牌）
-// @match        https://dash.cloudflare.com/*
+// @description  在任意网站右下角快速查看、新增、修改、删除 Cloudflare DNS 记录（只需一个 API 令牌）
+// @match        *://*/*
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_xmlhttpRequest
