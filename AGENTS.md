@@ -103,6 +103,7 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - `README.zh-CN.md`：中文文档，与英文版结构保持一致。
 - `PRIVACY.md`：隐私政策，商店审核用。
 - `store/SUBMISSION.md`：Chrome Web Store / Edge Add-ons 提交指引。
+- `store/RELEASE-NOTES.md`：GitHub Release 说明源文件，用 `gh release edit <tag> --notes-file store/RELEASE-NOTES.md` 同步。
 - `LICENSE`：MIT。
 - 本文件：agent / 贡献者工作区说明。
 - 改安装步骤、权限、手机端支持时，两份 README 和 release notes 要一起更新。
