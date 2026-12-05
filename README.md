@@ -74,7 +74,8 @@ The token is shown only once; paste it without leading/trailing spaces.
 
 | Platform | Support | How |
 | --- | --- | --- |
-| Android Chrome / Edge | ❌ No extension support | Mobile Chromium does not load extensions |
+| Android Edge | ✅ Extension | Edge mobile has an extension store, but only a curated subset — no sideloading, so availability depends on the catalog |
+| Android Chrome | ❌ No extension support | Chrome mobile has no extension UI |
 | Android Firefox | ✅ Userscript | Install Tampermonkey, import the `.user.js` |
 | Android Kiwi / Lemur etc. | ✅ Userscript; some extensions | Supports userscripts, and can load Chrome extensions |
 | iOS / iPadOS | ✅ Userscript | Orion browser, or a Safari userscript app |
@@ -83,7 +84,7 @@ The userscript is the recommended mobile path. At ≤700px it switches from a fl
 
 <img src="docs/screenshot-mobile.png" alt="Mobile userscript" width="330">
 
-The extension popup is desktop-sized (768px) and mobile Chromium cannot install it, so it is not the mobile option.
+The extension popup is sized for desktop (768px). Even where a mobile browser can install it (Edge Android's curated catalog), the popup is cramped — the userscript is the mobile path.
 
 ## Usage
 

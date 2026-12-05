@@ -74,7 +74,8 @@ Zone Resources:
 
 | 平台 | 支持情况 | 方式 |
 | --- | --- | --- |
-| Android Chrome / Edge | ❌ 不能装扩展 | 手机版 Chromium 不支持扩展 |
+| Android Edge | ✅ 支持扩展 | Edge 手机版有扩展商店，但只收录一部分扩展，不支持侧载；能否安装取决于商店里有没有 |
+| Android Chrome | ❌ 不能装扩展 | 手机版 Chrome 没有扩展入口 |
 | Android Firefox | ✅ 油猴 | 安装 Tampermonkey，导入 `.user.js` |
 | Android Kiwi / Lemur 等 | ✅ 油猴，部分扩展 | 支持用户脚本，也能加载 Chrome 扩展 |
 | iOS / iPadOS | ✅ 油猴 | Orion 浏览器，或 Safari 用户脚本 App |
@@ -83,7 +84,7 @@ Zone Resources:
 
 <img src="docs/screenshot-mobile.png" alt="手机油猴" width="330">
 
-扩展的 popup 是桌面尺寸（768px），手机 Chromium 也无法安装，不建议作为手机方案。
+扩展的 popup 按桌面宽度设计（768px），即使手机浏览器能装扩展（Android Edge 的精选目录），面板也会偏挤，手机首推油猴版。
 
 ## 使用
 

@@ -6,7 +6,7 @@
 
 Cloudflare DNS 快捷面板：用单个 Cloudflare API 令牌管理 DNS 记录，两套实现共用同一套 API 语义。
 
-- `extension/`：Manifest V3 扩展（Edge / Chrome 桌面）。无构建步骤，原生 ES module。
+- `extension/`：Manifest V3 扩展（桌面 Edge / Chrome；Android Edge 内置扩展商店只收录部分扩展，不能侧载）。无构建步骤，原生 ES module。
 - `userscript/cloudflare-dns-quick.user.js`：单文件油猴脚本，注入到所有网站但默认隐藏；通过油猴菜单或 `Alt+Shift+D` 按站点启用，启用后该域名所有页面默认显示。`dash.cloudflare.com` 默认启用。
 - `tools/preview/`：Cloudflare API mock + CDP 冒烟测试；`tools/make-icons.mjs` 生成图标。
 - `docs/`：README 截图。`dist/`：打包 zip（gitignored，作为 release / store 资产）。
