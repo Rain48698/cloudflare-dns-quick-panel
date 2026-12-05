@@ -1,0 +1,81 @@
+# AGENTS.md
+
+本文件是给 ZCode / AI agent 的工作区说明，用户文档见 `README.md`。
+
+## 项目是什么
+
+Cloudflare DNS 快捷面板：用单个 Cloudflare API 令牌管理 DNS 记录，两套实现共用同一套 API 语义。
+
+- `extension/`：Manifest V3 扩展（Edge / Chrome 桌面）。无构建步骤，原生 ES module。
+- `userscript/cloudflare-dns-quick.user.js`：单文件油猴脚本，在 `dash.cloudflare.com` 注入 Shadow DOM 面板。
+- `tools/preview/`：Cloudflare API mock + CDP 冒烟测试；`tools/make-icons.mjs` 生成图标。
+- `docs/`：README 截图。`dist/`：打包 zip（gitignored，作为 release 资产）。
+- `README.md`：安装、令牌权限、手机端、常见错误。
+
+GitHub: `Rain48698/cloudflare-dns-quick-panel`，MIT。
+
+## 常用命令
+
+```bash
+# 语法检查（改完所有 JS 都跑）
+node --check extension/popup.js
+
+# 生成图标
+node tools/make-icons.mjs
+
+# 本地预览 + 测试：先起静态服务
+python -m http.server 8765 --bind 127.0.0.1
+
+# 另开终端，起干净的 Edge（不要用 9222，见下方 gotchas）
+"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new \
+  --disable-gpu --disable-extensions --remote-debugging-port=9333 \
+  --remote-allow-origins=* --user-data-dir="%TEMP%\cfdns-edge-clean" about:blank
+
+# 桌面 UI 测试
+CDP_PORT=9333 node tools/preview/smoke-test.mjs \
+  http://127.0.0.1:8765/tools/preview/popup-preview.html popup tools/preview/popup
+CDP_PORT=9333 node tools/preview/smoke-test.mjs \
+  http://127.0.0.1:8765/tools/preview/userscript-preview.html userscript tools/preview/userscript
+CDP_PORT=9333 node tools/preview/smoke-test.mjs \
+  http://127.0.0.1:8765/tools/preview/options-preview.html options tools/preview/options
+
+# 手机视口
+VIEWPORT=390x844 CDP_PORT=9333 node tools/preview/smoke-test.mjs \
+  http://127.0.0.1:8765/tools/preview/userscript-preview.html userscript tools/preview/userscript-mobile
+
+# 真实扩展加载（Edge 启动参数加 --load-extension 和 --disable-extensions-except，都指向 extension/）
+CDP_PORT=9333 node tools/preview/extension-check.mjs
+
+# 打包（在仓库根目录执行）
+powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
+  -DestinationPath 'dist\cloudflare-dns-quick-panel-<version>.zip' -Force"
+```
+
+## 架构与修改规则
+
+- 无构建链路、无运行时依赖。扩展页面直接 `fetch` 到 `https://api.cloudflare.com`，靠 `host_permissions` 放行；不要引入后端、CDN 或远程脚本（MV3 也不允许）。
+- `extension/api.js` 是唯一的 API 封装（分页、错误归一化）；油猴版在脚本内联了等价逻辑。改错误格式时两边一起改。
+- 令牌只存 `chrome.storage.local` / `GM_setValue`。不要上传、记录或写进仓库。
+- 可编辑类型固定为 `A / AAAA / CNAME / TXT / MX`（`EDITABLE`）。NS / SRV / CAA / PTR 只列出和删除，避免用通用表单 PATCH 出坏数据。
+- 新增记录类型要同步改：`popup.html` 的 `#newType` 下拉、`popup.js` 的 `PLACEHOLDERS` / `EDITABLE` / `PROXYABLE`、油猴脚本顶部同名常量，必要时补 `priority` 之类的字段。
+- 代理只对 A / AAAA / CNAME 生效；开启代理时 TTL 必须为 1（自动），UI 会禁用 TTL。
+- DNS 内容来自远端，渲染一律 `textContent` / DOM API。禁止把 `record.content`、`record.name` 拼进 `innerHTML`（TXT 可以含 HTML）。
+- 手机布局断点：扩展 popup `@media (max-width: 640px)`，油猴面板 `@media (max-width: 700px)`，都是「隐藏表头 + 记录卡片」。桌面布局不要动到断点外。
+- 版本号三处同步：`extension/manifest.json` 的 `version`、油猴 `@version`、release tag / zip 名。
+
+## 测试与 gotchas
+
+- **不要连 9222**：本机常有常驻 Edge 调试实例，会跑到用户正在用的浏览器里。测试用 9333 + 独立 `--user-data-dir`。
+- `tools/preview/popup-preview.html` 和 `options-preview.html` 是复制 `extension/` 的 HTML 模板。改这两个页面（文案、class、id）时要同步预览页，否则测试看到的是旧 DOM。
+- 测试脚本已开 `Network.setCacheDisabled`；如果手工改预览后截图仍旧，先确认缓存。
+- Node 在 Windows 下把 `/tmp/...` 解析成 `D:\tmp\...`，而 Git Bash 的 `/tmp` 是另一个目录。测试输出用项目内相对路径，或 `cygpath -m` 转路径。
+- Chrome/Edge popup 最大高度约 600px。新增表单打开 + 记录多时注意 `table-wrap` 的 `max-height`。
+- 预览页里的 `mock-token` 是假令牌；不要替换成真实令牌提交。
+- 最终发布前跑 `extension-check.mjs`，它会真实加载 `extension/` 并检查 manifest 错误/警告和 popup 初始化。
+- 发布流程：改版本号 → `node --check` → 跑桌面 + 手机测试 → 重建 zip → `git commit` → `git tag vX.Y.Z`（或 `gh release create`）→ 上传 zip。
+
+## 文档
+
+- `README.md`：用户安装、权限、手机端支持、常见错误。
+- `LICENSE`：MIT。
+- 本文件：agent / 贡献者工作区说明。

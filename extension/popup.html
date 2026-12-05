@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare DNS 快捷面板</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 18.5a4.5 4.5 0 0 1-.36-8.99 6 6 0 0 1 11.56-1.81A4.4 4.4 0 0 1 17.4 16.5H7Z" fill="currentColor"/>
+    </svg>
+    <span class="brand-text">DNS 快捷面板</span>
+  </div>
+  <select id="zoneSelect" class="zone-select" title="选择域名"></select>
+  <button id="refreshBtn" class="icon-btn" title="刷新">&#8635;</button>
+  <button id="optionsBtn" class="icon-btn" title="设置">&#9881;</button>
+</header>
+
+<div id="banner" class="banner hidden">
+  <span id="bannerText"></span>
+  <button id="bannerAction" class="link-btn" type="button">去设置</button>
+</div>
+
+<section class="toolbar">
+  <input id="searchInput" class="search" type="search" placeholder="搜索名称或内容…" autocomplete="off">
+  <div class="chips" id="chips">
+    <button class="chip active" type="button" data-type="">全部</button>
+    <button class="chip" type="button" data-type="A">A</button>
+    <button class="chip" type="button" data-type="AAAA">AAAA</button>
+    <button class="chip" type="button" data-type="CNAME">CNAME</button>
+    <button class="chip" type="button" data-type="TXT">TXT</button>
+    <button class="chip" type="button" data-type="MX">MX</button>
+  </div>
+  <button id="addBtn" class="primary add-btn" type="button">＋ 新增</button>
+</section>
+
+<form id="createForm" class="create hidden" autocomplete="off">
+  <div class="form-row">
+    <select id="newType" class="type-select" title="记录类型">
+      <option>A</option>
+      <option>AAAA</option>
+      <option>CNAME</option>
+      <option>TXT</option>
+      <option>MX</option>
+    </select>
+    <input id="newName" class="grow name-input" placeholder="名称：@ 或子域名" spellcheck="false">
+    <input id="newContent" class="grow content-input" placeholder="内容" spellcheck="false">
+  </div>
+  <div class="form-row secondary">
+    <label class="field">TTL
+      <select id="newTtl"></select>
+    </label>
+    <label class="field check" id="newProxiedWrap">
+      <input type="checkbox" id="newProxied"> 代理
+    </label>
+    <label class="field" id="newPriorityWrap">优先级
+      <input type="number" id="newPriority" min="0" max="65535" value="10">
+    </label>
+    <span class="spacer"></span>
+    <button type="submit" class="primary">保存</button>
+    <button type="button" id="cancelCreate" class="ghost">取消</button>
+  </div>
+</form>
+
+<div id="status" class="status hidden"></div>
+
+<div class="table-wrap">
+  <table>
+    <colgroup>
+      <col style="width: 22%">
+      <col style="width: 68px">
+      <col>
+      <col style="width: 72px">
+      <col style="width: 60px">
+      <col style="width: 120px">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>名称</th>
+        <th>类型</th>
+        <th>内容</th>
+        <th>代理</th>
+        <th>TTL</th>
+        <th class="actions-col">操作</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div id="empty" class="empty hidden">暂无记录</div>
+</div>
+
+<footer class="footer">
+  <span id="counts"></span>
+  <span id="hint" class="muted foot-hint"></span>
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

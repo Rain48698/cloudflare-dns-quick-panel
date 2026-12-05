@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>userscript preview</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #eef1f5;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: #2b2f36;
+  }
+  .fake-dash { padding: 28px 32px; }
+  .fake-dash h1 { font-size: 20px; margin: 0 0 6px; }
+  .fake-dash p { color: #7a8087; margin: 0; font-size: 13px; }
+  .fake-dash .card {
+    margin-top: 22px;
+    max-width: 640px;
+    height: 150px;
+    border: 1px solid #dfe3e8;
+    border-radius: 10px;
+    background: #fff;
+  }
+</style>
+<script>
+  window.__errors = [];
+  window.addEventListener('error', (event) => {
+    window.__errors.push(String(event.message));
+  });
+  window.addEventListener('unhandledrejection', (event) => {
+    window.__errors.push('rejection: ' + String(event.reason && event.reason.message ? event.reason.message : event.reason));
+  });
+
+  const store = { cfToken: 'mock-token' };
+  window.__gmStore = store;
+  window.GM_getValue = (key, fallback) => (key in store ? store[key] : fallback);
+  window.GM_setValue = (key, value) => { store[key] = value; };
+  window.GM_xmlhttpRequest = (options) => {
+    fetch(options.url, {
+      method: options.method || 'GET',
+      headers: options.headers || {},
+      body: options.data,
+    })
+      .then(async (response) => {
+        const text = await response.text();
+        if (options.onload) options.onload({ status: response.status, responseText: text });
+      })
+      .catch((error) => {
+        if (options.onerror) options.onerror(error);
+      });
+  };
+</script>
+<script src="mock-api.js"></script>
+</head>
+<body>
+<div class="fake-dash">
+  <h1>dash.cloudflare.com（模拟页面）</h1>
+  <p>油猴面板会固定在右下角，样式通过 Shadow DOM 隔离。</p>
+  <div class="card"></div>
+</div>
+<script src="../../userscript/cloudflare-dns-quick.user.js"></script>
+</body>
+</html>

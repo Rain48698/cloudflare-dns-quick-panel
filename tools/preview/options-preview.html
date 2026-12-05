@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>options preview</title>
+<link rel="stylesheet" href="../../extension/options.css">
+<script>
+  window.__errors = [];
+  window.addEventListener('error', (event) => {
+    window.__errors.push(String(event.message));
+  });
+  window.addEventListener('unhandledrejection', (event) => {
+    window.__errors.push('rejection: ' + String(event.reason && event.reason.message ? event.reason.message : event.reason));
+  });
+
+  const store = {
+    cfToken: 'mock-token',
+    zoneId: '',
+    zoneName: '',
+    defaultTtl: 1,
+    defaultProxied: true,
+  };
+  window.__store = store;
+  window.chrome = {
+    storage: {
+      local: {
+        async get(defaults) {
+          return Object.assign({}, defaults, store);
+        },
+        async set(patch) {
+          Object.assign(store, patch);
+        },
+      },
+    },
+  };
+  window.confirm = () => true;
+</script>
+<script src="mock-api.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 18.5a4.5 4.5 0 0 1-.36-8.99 6 6 0 0 1 11.56-1.81A4.4 4.4 0 0 1 17.4 16.5H7Z" fill="currentColor"/>
+      </svg>
+      <h1>Cloudflare DNS 快捷面板</h1>
+    </div>
+    <p class="sub">配置一个 API 令牌即可使用：查看、新增、修改、删除 DNS 记录。</p>
+  </header>
+
+  <section class="card">
+    <h2>API 令牌</h2>
+    <p class="hint">
+      在 Cloudflare 控制台 → 右上角头像 → <b>My Profile</b> → <b>API Tokens</b> → <b>Create Token</b> → <b>Create Custom Token</b>。
+      权限至少需要 <code>Zone → DNS → Edit</code>；如果想在面板里切换域名，再加上 <code>Zone → Zone → Read</code>。
+      Zone Resources 选 <b>All zones</b> 或指定域名。
+    </p>
+    <div class="row">
+      <input id="tokenInput" class="grow" type="password" placeholder="粘贴 API 令牌" autocomplete="off" spellcheck="false">
+      <button id="toggleToken" class="ghost" type="button">显示</button>
+    </div>
+    <div class="row">
+      <button id="saveToken" class="primary" type="button">保存并验证</button>
+      <button id="clearToken" class="ghost danger-text" type="button">清除令牌</button>
+      <span id="tokenStatus" class="status-text"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>默认域名</h2>
+    <div class="row">
+      <select id="zoneSelect" class="grow">
+        <option value="">— 未选择 —</option>
+      </select>
+      <button id="reloadZones" class="ghost" type="button">读取域名列表</button>
+    </div>
+    <div class="row">
+      <input id="manualZoneId" class="grow" placeholder="或手动填写 Zone ID（令牌没有 Zone Read 时用）" spellcheck="false">
+      <input id="manualZoneName" placeholder="域名（可选，仅用于显示）" spellcheck="false">
+    </div>
+    <div class="row">
+      <button id="useManualZone" class="ghost" type="button">使用此 Zone</button>
+      <span id="zoneStatus" class="status-text"></span>
+    </div>
+    <p class="hint">Zone ID 在 Cloudflare 域名概览页右下角「API」区域可以看到，是一串 32 位十六进制字符。</p>
+  </section>
+
+  <section class="card">
+    <h2>默认选项</h2>
+    <div class="row">
+      <label class="field">新记录 TTL
+        <select id="defaultTtl"></select>
+      </label>
+      <label class="field check">
+        <input type="checkbox" id="defaultProxied"> 新记录默认开启代理
+      </label>
+    </div>
+    <div class="row">
+      <button id="saveDefaults" class="primary" type="button">保存默认选项</button>
+      <span id="defaultsStatus" class="status-text"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>关于令牌安全</h2>
+    <p class="hint">
+      令牌只保存在浏览器的扩展本地存储（<code>chrome.storage.local</code>）里，仅本扩展可读，不会发往 Cloudflare 以外的任何地址。
+      建议只授权需要的域名、只勾选 DNS 编辑权限、设置到期时间；一旦怀疑泄露，立刻在 Cloudflare 后台回滚该令牌。
+    </p>
+  </section>
+</main>
+<script type="module" src="../../extension/options.js"></script>
+</body>
+</html>
