@@ -15,7 +15,7 @@ English | [简体中文](README.zh-CN.md)
 Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit it, and save — every time. This tool keeps the record list one click away: search, add, edit TTL/proxy, delete, all in one panel.
 
 - **Desktop:** Edge / Chrome extension (Manifest V3)
-- **Desktop + mobile:** single-file userscript for Tampermonkey / Violentmonkey
+- **Desktop + mobile:** single-file userscript for Tampermonkey / ScriptCat / Violentmonkey
 
 <img src="docs/screenshot-popup.png" alt="Desktop extension" width="760">
 
@@ -43,10 +43,14 @@ Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit
 
 ### Userscript (desktop and mobile)
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/) or Violentmonkey.
-2. Create a new script and paste the full contents of [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js), or install directly from [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9437) / [GreasyFork](https://greasyfork.org/zh-CN/scripts/609214).
+**One-click install (recommended):** after installing a userscript manager, install from the link below — future script updates sync automatically, no need to paste code again.
+
+1. Install a manager: [Tampermonkey](https://www.tampermonkey.net/) (Chrome / Edge / Firefox / Safari), [ScriptCat](https://scriptcat.org/) (Chrome / Edge / Firefox), or [Violentmonkey](https://violentmonkey.github.io/).
+2. Click **[Install on ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9437)** or **[Install on GreasyFork](https://greasyfork.org/zh-CN/scripts/609214)**, then confirm **Install** in the manager's page.
 3. On `dash.cloudflare.com` the orange **DNS** button appears automatically. On any other site, enable it once from the userscript menu (**Cloudflare DNS：启用/关闭此网站悬浮窗**) or press `Alt+Shift+D`. After that, it appears on every page of that site.
 4. Enter your API token on first open. Optionally paste a Zone ID.
+
+Manual alternative: create a new script and paste the full contents of [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js).
 
 The userscript auto-selects the zone when the current URL is a zone page (`dash.cloudflare.com/<account>/<zone>`). On other sites it opens the panel with your saved/default zone.
 

@@ -12,10 +12,14 @@
 
 ### 油猴脚本（桌面 / 手机）
 
-1. 安装 Tampermonkey、Violentmonkey 或 ScriptCat
-2. 一键安装：[ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9437) / [GreasyFork](https://greasyfork.org/zh-CN/scripts/609214)，或新建脚本粘贴 `userscript/cloudflare-dns-quick.user.js` 全文
+推荐一键安装，之后脚本更新会自动同步：
+
+1. 安装脚本管理器：[Tampermonkey](https://www.tampermonkey.net/)、[ScriptCat 脚本猫](https://scriptcat.org/) 或 [Violentmonkey](https://violentmonkey.github.io/)
+2. 点 **[ScriptCat 安装](https://scriptcat.org/zh-CN/script-show-page/9437)** 或 **[GreasyFork 安装](https://greasyfork.org/zh-CN/scripts/609214)**，在管理器页面里点「安装」
 3. `dash.cloudflare.com` 默认显示；其他网站首次从油猴菜单「Cloudflare DNS：启用/关闭此网站悬浮窗」或按 `Alt+Shift+D` 启用，之后该网站所有页面默认显示
 4. 第一次打开时填令牌，可选填 Zone ID
+
+也可以手动安装：新建脚本，粘贴 `userscript/cloudflare-dns-quick.user.js` 全文。
 
 ### 令牌权限
 

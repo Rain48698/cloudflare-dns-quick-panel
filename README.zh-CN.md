@@ -15,7 +15,7 @@
 Cloudflare 后台改一条记录，要点开域名、进 DNS、找行、编辑、保存；这个工具把这些步骤压成一个面板：搜、加、改 TTL/代理、删，点开就能做。
 
 - **桌面**：Edge / Chrome 扩展（Manifest V3）
-- **桌面 + 手机**：单文件油猴脚本，支持 Tampermonkey / Violentmonkey
+- **桌面 + 手机**：单文件油猴脚本，支持 Tampermonkey / ScriptCat / Violentmonkey
 
 <img src="docs/screenshot-popup.png" alt="桌面扩展" width="760">
 
@@ -41,12 +41,16 @@ Cloudflare 后台改一条记录，要点开域名、进 DNS、找行、编辑�
 4. 打开扩展的 **扩展选项**，粘贴 API 令牌，点 **保存并验证**
 5. 点工具栏图标，或按 `Alt+Shift+D`
 
-### 油猴（桌面 / 手机）
+### 油猴脚本（桌面 / 手机）
 
-1. 安装 [Tampermonkey](https://www.tampermonkey.net/) 或 Violentmonkey
-2. 新建脚本，把 [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js) 全文粘进去并保存；也可以直接从 [脚本猫](https://scriptcat.org/zh-CN/script-show-page/9437) / [GreasyFork](https://greasyfork.org/zh-CN/scripts/609214) 安装
+**推荐一键安装：** 装好脚本管理器后，直接点下面的链接安装，之后脚本更新会自动同步，不用手动覆盖代码。
+
+1. 安装脚本管理器：[Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge / Firefox / Safari）、[ScriptCat 脚本猫](https://scriptcat.org/)（Chrome / Edge / Firefox，中文界面）、[Violentmonkey](https://violentmonkey.github.io/)
+2. 点 **[ScriptCat 安装](https://scriptcat.org/zh-CN/script-show-page/9437)** 或 **[GreasyFork 安装](https://greasyfork.org/zh-CN/scripts/609214)** → 在管理器弹出的页面里点 **安装**
 3. 在 `dash.cloudflare.com` 会自动显示橙色 **DNS** 按钮；在其他网站第一次需要从油猴菜单选 **Cloudflare DNS：启用/关闭此网站悬浮窗**，或按 `Alt+Shift+D` 启用。启用后该网站的所有页面默认显示
 4. 第一次打开时填 API 令牌，可选填 Zone ID
+
+不想用脚本站时，也可以手动安装：新建脚本，把 [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js) 全文粘进去保存。
 
 如果当前 URL 是某个域名的页面（`dash.cloudflare.com/<账号ID>/<域名>`），油猴版会自动选中那个域名；在其他网站打开时，使用上次保存的域名。
 
