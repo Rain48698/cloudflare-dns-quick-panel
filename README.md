@@ -26,13 +26,14 @@ Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit
 - Inline edit: name, content, TTL, proxy, MX priority
 - Two-step delete (click once to arm, again to confirm)
 - Proxy/TTL rules handled automatically (proxied A/AAAA/CNAME uses auto TTL)
+- Direct GitHub link inside the panel
 - No build step, no runtime dependencies, no remote code
 
 ## Quick start
 
 ### Desktop extension (Edge / Chrome)
 
-1. Download the [latest release](https://github.com/Rain48698/cloudflare-dns-quick-panel/releases/latest) zip and unzip it, or `git clone` this repo.
+1. Download the [latest release](https://github.com/Rain48698/cloudflare-dns-quick-panel/releases/latest) **install zip** (`cloudflare-dns-quick-panel-<version>.zip`, not the `-store` one) and unzip it, or `git clone` this repo.
 2. Open `edge://extensions/` (Chrome: `chrome://extensions/`) and enable **Developer mode**.
 3. Click **Load unpacked** and select the `extension/` folder from the unzipped package.
 4. Open the extension's **Options**, paste your API token, click **Save & verify**.
@@ -100,6 +101,7 @@ The extension popup is desktop-sized (768px) and mobile Chromium cannot install 
 - No backend, no telemetry, no third-party requests
 - Extension permissions: `storage` and `https://api.cloudflare.com/*`
 - Recommended: restrict the token to the zones you need, use DNS Edit only, set an expiry date, and revoke it in Cloudflare if it leaks
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
 
 ## Project structure
 
@@ -113,12 +115,14 @@ cloudflaredns/
 │   └── icons/
 ├── userscript/
 │   └── cloudflare-dns-quick.user.js
-├── docs/                      README screenshots + social preview
+├── docs/                      README screenshots
+├── store/                     store listing copy, screenshots, icon, submission guide
 ├── tools/
 │   ├── make-icons.mjs
 │   └── preview/               mock API + headless browser tests
 ├── AGENTS.md
 ├── LICENSE
+├── PRIVACY.md
 ├── README.md                  this file
 └── README.zh-CN.md
 ```

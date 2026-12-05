@@ -121,3 +121,10 @@ for (const size of [16, 32, 48, 128]) {
   writeFileSync(file, renderIcon(size));
   console.log(`wrote ${file}`);
 }
+
+// Edge Partner Center 常用的 300×300 商店图标
+const storeDir = join(root, 'store');
+mkdirSync(storeDir, { recursive: true });
+const storeIcon = join(storeDir, 'icon-300.png');
+writeFileSync(storeIcon, renderIcon(300));
+console.log(`wrote ${storeIcon}`);

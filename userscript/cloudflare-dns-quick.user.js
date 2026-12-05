@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Cloudflare DNS 快捷面板
 // @namespace    local.cloudflare.dns.quick
-// @version      1.1.0
+// @version      1.2.0
 // @description  在 Cloudflare 控制台内快速查看、新增、修改、删除 DNS 记录（只需一个 API 令牌）
 // @match        https://dash.cloudflare.com/*
 // @grant        GM_getValue
@@ -338,6 +338,9 @@ tr.editing, tr.editing:hover { background: #fff3e6; }
   color: #9aa0a6;
   font-size: 11.5px;
 }
+.foot-meta { display: inline-flex; align-items: center; gap: 10px; }
+.repo-link { color: #df6c00; font-weight: 600; text-decoration: none; }
+.repo-link:hover { text-decoration: underline; }
 .toast {
   position: absolute;
   left: 50%;
@@ -480,7 +483,7 @@ tr.editing, tr.editing:hover { background: #fff3e6; }
         <button id="backBtn" class="ghost" type="button">返回</button>
         <span id="settingsMsg" class="msg"></span>
       </div>
-      <p class="fine">令牌只保存在本机油猴脚本存储中，请求直连 api.cloudflare.com。</p>
+      <p class="fine">令牌只保存在本机油猴脚本存储中，请求直连 api.cloudflare.com。项目主页：<a class="repo-link" href="https://github.com/Rain48698/cloudflare-dns-quick-panel" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     </div>
   </div>
 
@@ -542,7 +545,10 @@ tr.editing, tr.editing:hover { background: #fff3e6; }
 
     <footer class="foot">
       <span id="counts"></span>
-      <span class="foot-hint">Alt+Shift+D 开关面板</span>
+      <span class="foot-meta">
+        <a class="repo-link" href="https://github.com/Rain48698/cloudflare-dns-quick-panel" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="foot-hint">Alt+Shift+D 开关面板</span>
+      </span>
     </footer>
   </div>
 

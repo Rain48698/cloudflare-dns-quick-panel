@@ -110,12 +110,19 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
   background: var(--panel);
   color: var(--muted);
   font-size: 15px;
   line-height: 1;
+  text-decoration: none;
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
 }
 
 .icon-btn:hover {

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store shot 1</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #0d1117;
+    color: #fff;
+  }
+  .wrap {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 58px 64px;
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    background:
+      radial-gradient(720px 560px at 88% 16%, rgba(246, 130, 31, .26), transparent 68%),
+      radial-gradient(640px 420px at 6% 94%, rgba(246, 130, 31, .12), transparent 70%),
+      #0d1117;
+  }
+  .left { flex: 1 1 auto; min-width: 0; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #f9a13a;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .eyebrow svg { width: 24px; height: 24px; }
+  h1 {
+    margin: 18px 0 16px;
+    font-size: 56px;
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    font-weight: 760;
+  }
+  h1 span { color: #f6821f; }
+  p {
+    max-width: 520px;
+    margin: 0 0 26px;
+    color: #9aa4b2;
+    font-size: 20px;
+    line-height: 1.48;
+  }
+  ul { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 13px; }
+  li { display: flex; align-items: center; gap: 11px; color: #d7dde5; font-size: 18px; }
+  li::before {
+    content: "✓";
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(246, 130, 31, .16);
+    color: #f9a13a;
+    font-size: 14px;
+    font-weight: 800;
+    flex: none;
+  }
+  .url {
+    color: #727d8b;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .shot {
+    flex: 0 0 720px;
+    height: 470px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: #f6f7f9;
+    box-shadow: 0 34px 90px rgba(0, 0, 0, .62);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .tag {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    color: #d7dde5;
+    font-size: 12px;
+    letter-spacing: .02em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.36-8.99 6 6 0 0 1 11.56-1.81A4.4 4.4 0 0 1 17.4 16.5H7Z" fill="currentColor"/></svg>
+      Cloudflare DNS Quick Panel
+    </div>
+    <h1>Every DNS record.<br><span>One panel away.</span></h1>
+    <p>Search, add, edit and delete Cloudflare DNS records without digging through the dashboard.</p>
+    <ul>
+      <li>One scoped API token</li>
+      <li>Inline TTL, proxy and MX priority</li>
+      <li>Two-step delete guard</li>
+      <li>No backend, no telemetry</li>
+    </ul>
+    <div class="tag">Edge / Chrome extension · Manifest V3</div>
+    <div class="url">github.com/Rain48698/cloudflare-dns-quick-panel</div>
+  </div>
+  <div class="shot">
+    <img src="../../docs/screenshot-popup.png" alt="Extension panel">
+  </div>
+</div>
+</body>
+</html>

@@ -9,7 +9,7 @@ Cloudflare DNS 快捷面板：用单个 Cloudflare API 令牌管理 DNS 记录�
 - `extension/`：Manifest V3 扩展（Edge / Chrome 桌面）。无构建步骤，原生 ES module。
 - `userscript/cloudflare-dns-quick.user.js`：单文件油猴脚本，在 `dash.cloudflare.com` 注入 Shadow DOM 面板。
 - `tools/preview/`：Cloudflare API mock + CDP 冒烟测试；`tools/make-icons.mjs` 生成图标。
-- `docs/`：README 截图 + GitHub 社交预览图。`dist/`：打包 zip（gitignored，作为 release 资产）。
+- `docs/`：README 截图。`dist/`：打包 zip（gitignored，作为 release / store 资产）。
 - `README.md`：安装、令牌权限、手机端、常见错误。
 
 GitHub: `Rain48698/cloudflare-dns-quick-panel`，MIT。
@@ -63,6 +63,16 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - 手机布局断点：扩展 popup `@media (max-width: 640px)`，油猴面板 `@media (max-width: 700px)`，都是「隐藏表头 + 记录卡片」。桌面布局不要动到断点外。
 - 版本号三处同步：`extension/manifest.json` 的 `version`、油猴 `@version`、release tag / zip 名。
 
+## 商店发布
+
+- **商店包**：`dist/cloudflare-dns-quick-panel-<version>-store.zip`，`manifest.json` 必须在 ZIP 根目录。
+- **GitHub 安装包**：`dist/cloudflare-dns-quick-panel-<version>.zip`，里面包含 `extension/` 文件夹，两者不要混用。
+- **商店资产**：`store/icon-300.png`、`store/screenshots/01-main-panel.png`、`02-options.png`（1280×800）、`store/listing-zh.md`、`store/listing-en.md`、`store/review-notes.md`。
+- **隐私政策**：`PRIVACY.md`，商店里用 GitHub blob URL。
+- **提交步骤**：`store/SUBMISSION.md`。
+- **账号 / 费用**：Chrome Web Store 需要 Google 账号 + 一次性 US$5 开发者注册；Edge 用 Microsoft Partner Center（免费）。本机没有商店凭据，不能代注册、代付费或完成最终提交。
+- **审核**：商店提交时把 `store/review-notes.md` 的 test instructions、权限说明、数据使用表粘进去；扩展需要用户自己的 Cloudflare 令牌才能操作真实 DNS。
+
 ## 测试与 gotchas
 
 - **不要连 9222**：本机常有常驻 Edge 调试实例，会跑到用户正在用的浏览器里。测试用 9333 + 独立 `--user-data-dir`。
@@ -72,12 +82,14 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - Chrome/Edge popup 最大高度约 600px。新增表单打开 + 记录多时注意 `table-wrap` 的 `max-height`。
 - 预览页里的 `mock-token` 是假令牌；不要替换成真实令牌提交。
 - 最终发布前跑 `extension-check.mjs`，它会真实加载 `extension/` 并检查 manifest 错误/警告和 popup 初始化。
-- 发布流程：改版本号 → `node --check` → 跑桌面 + 手机测试 → 重建 zip → `git commit` → `git tag vX.Y.Z`（或 `gh release create`）→ 上传 zip。
+- 发布流程：改版本号（manifest + userscript `@version`）→ `node --check` → 跑桌面 + 手机测试 → 重建 GitHub 安装包 + store 包 → `git commit` → `gh release create` → 上传两个 zip。商店包另走 `store/SUBMISSION.md`。
 
 ## 文档
 
 - `README.md`：英文主文档（安装、令牌权限、手机端、常见错误、开发测试）。
 - `README.zh-CN.md`：中文文档，与英文版结构保持一致。
+- `PRIVACY.md`：隐私政策，商店审核用。
+- `store/SUBMISSION.md`：Chrome Web Store / Edge Add-ons 提交指引。
 - `LICENSE`：MIT。
 - 本文件：agent / 贡献者工作区说明。
 - 改安装步骤、权限、手机端支持时，两份 README 和 release notes 要一起更新。

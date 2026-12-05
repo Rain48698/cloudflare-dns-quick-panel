@@ -118,6 +118,7 @@ if (mode === 'options') {
   check('域名列表已加载', (await evaluate(`document.getElementById('zoneStatus').textContent`)).includes('已读取 2 个域名'));
   check('默认 TTL 回填', (await evaluate(`document.getElementById('defaultTtl').value`)) === '1');
   check('默认代理回填', (await evaluate(`document.getElementById('defaultProxied').checked`)) === true);
+  check('设置页 GitHub 链接', (await evaluate(`document.querySelector('.sub-link')?.href || ''`)) === 'https://github.com/Rain48698/cloudflare-dns-quick-panel');
 
   await evaluate(`document.getElementById('saveToken').click()`);
   await waitFor(`document.getElementById('tokenStatus').textContent`, (value) => value.includes('令牌有效'), '令牌验证');
@@ -175,6 +176,10 @@ check('NS 记录只读', (await evaluate(`(() => {
   const row = Array.from(${root}.querySelectorAll('#tbody tr')).find((tr) => tr.querySelector('.badge') && tr.querySelector('.badge').textContent === 'NS');
   return row ? row.querySelectorAll('button').length : -1;
 })()`)) === 1);
+
+const repoSelector = mode === 'popup' ? '#githubBtn' : '.repo-link';
+const repoHref = await evaluate(`${root}.querySelector('${repoSelector}')?.href || ''`);
+check('GitHub 入口存在', repoHref === 'https://github.com/Rain48698/cloudflare-dns-quick-panel', repoHref);
 
 await send('Page.captureScreenshot', { format: 'png' }).then(({ data }) => {
   writeFileSync(`${shotPrefix}-initial.png`, Buffer.from(data, 'base64'));

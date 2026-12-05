@@ -26,13 +26,14 @@ Cloudflare 后台改一条记录，要点开域名、进 DNS、找行、编辑�
 - 行内编辑名称、内容、TTL、是否代理、MX 优先级
 - 删除二次确认（第一次点变成「确认删除」，3 秒内再点才执行）
 - 代理开关自动处理 TTL 规则（A / AAAA / CNAME 开启代理时 TTL 固定为自动）
+- 面板右上角直达 GitHub 仓库
 - 无构建步骤、无运行时依赖、不加载远程代码
 
 ## 快速开始
 
 ### 桌面扩展（Edge / Chrome）
 
-1. 下载 [最新 Release](https://github.com/Rain48698/cloudflare-dns-quick-panel/releases/latest) 的 zip 并解压，或 `git clone` 本仓库
+1. 下载 [最新 Release](https://github.com/Rain48698/cloudflare-dns-quick-panel/releases/latest) 的**安装包**（`cloudflare-dns-quick-panel-<version>.zip`，不是 `-store` 那个）并解压，或 `git clone` 本仓库
 2. 打开 `edge://extensions/`（Chrome 是 `chrome://extensions/`），开启 **开发人员模式**
 3. 点 **加载解压缩的扩展**，选择解压目录里的 `extension/` 文件夹
 4. 打开扩展的 **扩展选项**，粘贴 API 令牌，点 **保存并验证**
@@ -100,6 +101,7 @@ Zone Resources:
 - 没有后端、没有统计、没有第三方请求
 - 扩展权限只有 `storage` 和 `https://api.cloudflare.com/*`
 - 建议：只授权需要的域名、只给 DNS 编辑、设置到期时间；怀疑泄露就在 Cloudflare 后台回滚
+- 隐私政策：[PRIVACY.md](PRIVACY.md)
 
 ## 目录结构
 
@@ -113,12 +115,14 @@ cloudflaredns/
 │   └── icons/
 ├── userscript/
 │   └── cloudflare-dns-quick.user.js
-├── docs/                      README 截图、社交预览图
+├── docs/                      README 截图
+├── store/                     商店文案、截图、图标、提交指引
 ├── tools/
 │   ├── make-icons.mjs
 │   └── preview/               mock API + 无头浏览器测试
 ├── AGENTS.md
 ├── LICENSE
+├── PRIVACY.md
 ├── README.md                  英文文档
 └── README.zh-CN.md            本文件
 ```
