@@ -10,6 +10,7 @@ English | [简体中文](README.zh-CN.md)
 
 ![Platform](https://img.shields.io/badge/platform-Edge%20%7C%20Chrome%20%7C%20Tampermonkey-f6821f)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-v1.2.4-f6821f)](https://scriptcat.org/zh-CN/script-show-page/9437)
+[![GreasyFork](https://img.shields.io/badge/GreasyFork-v1.2.4-f6821f)](https://greasyfork.org/zh-CN/scripts/609214)
 
 Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit it, and save — every time. This tool keeps the record list one click away: search, add, edit TTL/proxy, delete, all in one panel.
 
@@ -43,7 +44,7 @@ Cloudflare's dashboard makes you drill into a zone, open DNS, find the row, edit
 ### Userscript (desktop and mobile)
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or Violentmonkey.
-2. Create a new script and paste the full contents of [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js), or install directly from [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9437).
+2. Create a new script and paste the full contents of [`userscript/cloudflare-dns-quick.user.js`](userscript/cloudflare-dns-quick.user.js), or install directly from [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9437) / [GreasyFork](https://greasyfork.org/zh-CN/scripts/609214).
 3. On `dash.cloudflare.com` the orange **DNS** button appears automatically. On any other site, enable it once from the userscript menu (**Cloudflare DNS：启用/关闭此网站悬浮窗**) or press `Alt+Shift+D`. After that, it appears on every page of that site.
 4. Enter your API token on first open. Optionally paste a Zone ID.
 

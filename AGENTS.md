@@ -72,6 +72,7 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - **提交步骤**：`store/SUBMISSION.md`。
 - **Edge 状态（2026-12-05）**：商店 1.2.1 正在审阅；GitHub `extension/` 已到 1.2.2（令牌权限文案 + 创建令牌链接），待 1.2.1 审核结束后再提交商店更新。Product ID `651873e2-e81a-4255-a5af-ce718c48c96f`，CRX ID `bahehoemmmipacfnbggacnpfidgieflm`，Store ID `0RDCKGF2XVHZ`。详情见 `store/SUBMISSION.md`。
 - **ScriptCat 状态**：userscript 已发布到 <https://scriptcat.org/zh-CN/script-show-page/9437>（v1.2.4 按站点启用，`@match *://*/*`，`GM_registerMenuCommand`，MIT）。
+- **GreasyFork 状态**：userscript 已发布到 <https://greasyfork.org/zh-CN/scripts/609214>（v1.2.4，适用所有网站，MIT）。
 - **Chrome 状态**：未提交。Chrome Web Store 需要一次性 US$5 开发者注册，用户决定暂不上架。
 - **后续更新**：Partner Center → Edge → 选中扩展 → 更新 → 上传新的 `-store.zip` → 填认证说明 → Publish。
 - **账号 / 费用**：Edge 用 Microsoft Partner Center（免费），本次已通过用户已登录的 Edge 完成注册；Chrome 未做。
