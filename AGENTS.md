@@ -9,7 +9,7 @@ Cloudflare DNS 快捷面板：用单个 Cloudflare API 令牌管理 DNS 记录�
 - `extension/`：Manifest V3 扩展（Edge / Chrome 桌面）。无构建步骤，原生 ES module。
 - `userscript/cloudflare-dns-quick.user.js`：单文件油猴脚本，在 `dash.cloudflare.com` 注入 Shadow DOM 面板。
 - `tools/preview/`：Cloudflare API mock + CDP 冒烟测试；`tools/make-icons.mjs` 生成图标。
-- `docs/`：README 截图。`dist/`：打包 zip（gitignored，作为 release 资产）。
+- `docs/`：README 截图 + GitHub 社交预览图。`dist/`：打包 zip（gitignored，作为 release 资产）。
 - `README.md`：安装、令牌权限、手机端、常见错误。
 
 GitHub: `Rain48698/cloudflare-dns-quick-panel`，MIT。

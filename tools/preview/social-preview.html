@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social preview</title>
+<style>
+  html, body {
+    margin: 0;
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #0d1117;
+    color: #fff;
+  }
+  .wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 56px 64px 48px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    background:
+      radial-gradient(760px 520px at 86% 18%, rgba(246, 130, 31, .30), transparent 68%),
+      radial-gradient(640px 420px at 8% 92%, rgba(246, 130, 31, .14), transparent 70%),
+      #0d1117;
+  }
+  .left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #f9a13a;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .eyebrow svg { width: 26px; height: 26px; }
+  h1 {
+    margin: 16px 0 16px;
+    font-size: 66px;
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-weight: 760;
+  }
+  h1 em {
+    display: block;
+    font-style: normal;
+    color: #f6821f;
+  }
+  .sub {
+    max-width: 560px;
+    margin: 0 0 26px;
+    color: #9aa4b2;
+    font-size: 21px;
+    line-height: 1.45;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .chip {
+    padding: 7px 13px;
+    border: 1px solid rgba(255, 255, 255, .17);
+    border-radius: 999px;
+    color: #d7dde5;
+    font-size: 14px;
+  }
+  .url {
+    margin-top: 34px;
+    color: #727d8b;
+    font-size: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .phone {
+    flex: 0 0 318px;
+    height: 544px;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 36px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: #11151b;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, .6), 0 0 0 8px rgba(255, 255, 255, .03);
+    transform: rotate(2deg);
+  }
+  .phone img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 27px;
+  }
+  .glow {
+    position: absolute;
+    right: 40px;
+    bottom: 36px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 130, 31, .28), transparent 68%);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.36-8.99 6 6 0 0 1 11.56-1.81A4.4 4.4 0 0 1 17.4 16.5H7Z" fill="currentColor"/></svg>
+      Open source · MIT
+    </div>
+    <h1>Cloudflare DNS<em>Quick Panel</em></h1>
+    <p class="sub">Edit DNS records in seconds. One API token. No backend, no telemetry, no third-party server.</p>
+    <div class="chips">
+      <span class="chip">Edge / Chrome extension</span>
+      <span class="chip">Tampermonkey userscript</span>
+      <span class="chip">Mobile-ready</span>
+    </div>
+    <div class="url">github.com/Rain48698/cloudflare-dns-quick-panel</div>
+  </div>
+  <div class="phone">
+    <img src="../../docs/screenshot-mobile.png" alt="Mobile userscript">
+  </div>
+  <div class="glow"></div>
+</div>
+</body>
+</html>

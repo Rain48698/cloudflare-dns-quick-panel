@@ -113,7 +113,7 @@ cloudflaredns/
 │   └── icons/
 ├── userscript/
 │   └── cloudflare-dns-quick.user.js
-├── docs/                      README 截图
+├── docs/                      README 截图、社交预览图
 ├── tools/
 │   ├── make-icons.mjs
 │   └── preview/               mock API + 无头浏览器测试
