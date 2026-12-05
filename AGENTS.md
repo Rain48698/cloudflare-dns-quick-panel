@@ -79,6 +79,12 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 - **审核**：商店提交时把 `store/review-notes.md` 的 test instructions、权限说明、数据使用表粘进去；扩展需要用户自己的 Cloudflare 令牌才能操作真实 DNS。
 - **商店文件上传 gotcha**：Browser Use 的 Edge 后端不支持原生 file chooser。可在页面内 `fetch` 本地 `127.0.0.1` 只读 CORS 服务里的文件，构造 `File` + `DataTransfer` 赋给 `input[type=file]`，再 `dispatchEvent(new Event('change', {bubbles:true}))`。各区块的 file input 没有 id、顺序可能变化；用祖先 `<screenshots>` 标签或祖先文本定位，别把截图传到徽标控件。
 
+## GitHub 同步（硬性要求）
+
+- 本仓库必须始终与本地工作区同步：每次改代码、文档、商店文案、release notes 后，执行 `git add` / `git commit` / `git push`。
+- 收尾前确认 `git status` 干净，且 `git rev-parse HEAD` 与 `git rev-parse origin/main` 一致。
+- 上架或改版后，把新链接、新版本同步到 README、AGENTS 和对应 release notes。
+
 ## 测试与 gotchas
 
 - **不要连 9222**：本机常有常驻 Edge 调试实例，会跑到用户正在用的浏览器里。测试用 9333 + 独立 `--user-data-dir`。
