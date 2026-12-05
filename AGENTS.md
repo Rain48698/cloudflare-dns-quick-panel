@@ -76,6 +76,8 @@ powershell -NoProfile -Command "Compress-Archive -Path 'extension\*' \
 
 ## 文档
 
-- `README.md`：用户安装、权限、手机端支持、常见错误。
+- `README.md`：英文主文档（安装、令牌权限、手机端、常见错误、开发测试）。
+- `README.zh-CN.md`：中文文档，与英文版结构保持一致。
 - `LICENSE`：MIT。
 - 本文件：agent / 贡献者工作区说明。
+- 改安装步骤、权限、手机端支持时，两份 README 和 release notes 要一起更新。
